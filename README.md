@@ -31,14 +31,11 @@ Kernel: 3.4 (msm8226, LineageOS). Security patch level: 2024-02-05.
 git clone https://github.com/alexjonker/kmini3g-los18-buildkit
 cd kmini3g-los18-buildkit
 
-# 1. build the container image (once, and again after you change one of the scripts)
+# Build the container image (once, and again after you change one of the scripts)
 # If you get an error in this step just run the command again.
 docker build -t los18-builder .
 
-# 2. folders for the source tree and the compiler cache
-mkdir -p ./los18 ./los18-ccache
-
-# 3. download the sources, apply the fixes and build
+# Download the sources, apply the fixes and build
 docker run --rm -it -v ./los18:/src -v ./los18-ccache:/ccache los18-builder
 ```
 
